@@ -9,6 +9,7 @@ import {
   RefreshCwIcon,
   Square,
 } from "lucide-react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 
 import {
   ActionBarPrimitive,
@@ -34,6 +35,7 @@ import {
 } from "@/components/assistant-ui/attachment";
 
 import { cn } from "@/lib/utils";
+import { Image } from "@radix-ui/react-avatar";
 
 export const Thread: FC = () => {
   return (
@@ -244,7 +246,10 @@ const AssistantMessage: FC = () => {
         className="aui-assistant-message-root relative mx-auto w-full max-w-[var(--thread-max-width)] animate-in py-4 duration-150 ease-out fade-in slide-in-from-bottom-1 last:mb-24"
         data-role="assistant"
       >
-        <div className="aui-assistant-message-content mx-2 leading-7 break-words text-foreground">
+        <div className="aui-assistant-message-content mx-2 flex leading-7 break-words text-foreground">
+          <div className="relative mr-2 h-6 min-h-6 w-6 min-w-6">
+            <img src="/images/construix_bot.svg" alt="Construix Bot" />
+          </div>
           <MessagePrimitive.Parts
             components={{
               Text: MarkdownText,
@@ -271,6 +276,13 @@ const AssistantActionBar: FC = () => {
       autohideFloat="single-branch"
       className="aui-assistant-action-bar-root col-start-3 row-start-2 -ml-1 flex gap-1 text-muted-foreground data-floating:absolute data-floating:rounded-md data-floating:border data-floating:bg-background data-floating:p-1 data-floating:shadow-sm"
     >
+      {/* Simple feedback buttons to match the design */}
+      <TooltipIconButton tooltip="Helpful">
+        <ThumbsUp />
+      </TooltipIconButton>
+      <TooltipIconButton tooltip="Not helpful">
+        <ThumbsDown />
+      </TooltipIconButton>
       <ActionBarPrimitive.Copy asChild>
         <TooltipIconButton tooltip="Copy">
           <MessagePrimitive.If copied>
